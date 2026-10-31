@@ -101,3 +101,35 @@ sequential replay after process death, not concurrent workers, supervisor
 shutdown, deploy timing, or automatic retry. The article's deploy path is traced
 from tagged source. The receiver model does not implement payload-mismatch
 rejection or key expiry and is not a production endpoint.
+
+## When Two Background Jobs Target the Same Record
+
+[Read the article](https://railsrevelry.substack.com/p/when-two-background-jobs-target-the-same-record).
+
+Tested with Ruby 3.4.7, Active Record 8.1.3, SQLite gem 2.9.5, and SQLite 3.53.2.
+Install the pinned dependencies once, then run from the repository root:
+
+```bash
+gem install activerecord:8.1.3 sqlite3:2.9.5 digest:3.1.0
+ruby chapter-04/article-28/reproduction.rb
+```
+
+The script imposes a read/read/write/write sequence using separate Active Record
+objects. It compares an unprotected update with SQL increments and optimistic
+locking, including a missing-record check and an explicit reload and recomputation
+after a stale save is rejected.
+
+Expected output before the version line:
+
+```text
+unprotected: both saves succeeded; credits=120; intended=130
+database increments: credits=130
+database increment: missing account rejected
+versioned: second save rejected; credits=110; version=1
+versioned after explicit reload and recomputation: credits=130
+```
+
+It uses an in-memory SQLite database and exits unsuccessfully if an assertion
+fails. It does not run concurrent workers, exercise Solid Queue concurrency
+controls, or test `with_lock` row-lock waiting. The article's queue behavior is
+traced from Solid Queue 1.4.0 source.
