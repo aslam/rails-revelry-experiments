@@ -14,6 +14,7 @@ From the repository root, use Ruby 3.4.7 and Bundler 4.0.3. On a fresh checkout:
 ```bash
 gem install bundler -v 4.0.3
 bundle _4.0.3_ install
+BUNDLE_GEMFILE=chapter-02/Gemfile bundle _4.0.3_ install
 BUNDLE_GEMFILE=chapter-05/Gemfile bundle _4.0.3_ install
 ```
 
@@ -44,6 +45,7 @@ optimistic locking handle the same two changes.
 
 | What are you investigating? | Run the experiment |
 | --- | --- |
+| How can an unsaved name survive a request? | [Cookie sessions](#cookie-sessions) |
 | Can a job survive a rolled-back order? | [Transactions and queues](#transactions-and-queues) |
 | What happens to queued jobs when you rename a class? | [Old payloads](#old-payloads) |
 | Which work repeats after an exception? | [Retries](#retries) |
@@ -52,6 +54,27 @@ optimistic locking handle the same two changes.
 | The job finished. Did the export? | [Reconstructing an export](#reconstructing-an-export) |
 | Why is a worker waiting before it sends any SQL? | [Connection checkout](#connection-checkout) |
 | Why can I read a row while my update waits? | [PostgreSQL lock waits](#postgresql-lock-waits) |
+
+## Cookie sessions
+
+[Sessions Are Not Server Memory](https://railsrevelry.substack.com/p/sessions-are-not-server-memory)
+
+The [two-request example](chapter-02/article-09/sessions.rb) uses Rails 8.1.1,
+encrypted CookieStore middleware and in-memory SQLite. Run it from the repository root.
+
+```bash
+BUNDLE_GEMFILE=chapter-02/Gemfile bundle exec ruby chapter-02/article-09/sessions.rb
+BUNDLE_GEMFILE=chapter-02/Gemfile bundle exec ruby chapter-02/article-09/checks.rb
+```
+
+Look for `[:json, Hash, "Bravo", "Alpha"]`. The cookie carries the unsaved
+name while the database still holds the original. Compare the sizes before
+and after loading the association under JSON, hybrid and Marshal.
+
+The [additional checks](chapter-02/article-09/checks.rb) assert round trips,
+exercise the 4,096-byte guard directly and test missing and rotated tokens
+against a fixture. These are new writes with mock requests. They do not
+exercise a browser or migration of legacy cookies.
 
 ## Transactions and queues
 
