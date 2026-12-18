@@ -24,4 +24,4 @@ initdb -D "$lab/db" -U "$PGUSER" -A trust --no-locale -E UTF8 >/dev/null
 pg_ctl -D "$lab/db" -l "$lab/server.log" \
   -o "-c listen_addresses= -c unix_socket_permissions=0700 -k $lab -p $PGPORT" -w start
 createdb "$PGDATABASE"
-bundle exec ruby lock_wait.rb
+bundle exec ruby lock-wait.rb
