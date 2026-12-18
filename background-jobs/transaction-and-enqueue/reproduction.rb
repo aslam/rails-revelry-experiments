@@ -2,8 +2,8 @@
 
 # Reproduces the transaction/queue handoff described in https://railsrevelry.substack.com/p/transaction-committed-job-reach-queue
 #
-#   ruby chapter-04/article-24/reproduction.rb separate
-#   ruby chapter-04/article-24/reproduction.rb same
+# From background-jobs: bundle exec ruby transaction-and-enqueue/reproduction.rb separate
+# From background-jobs: bundle exec ruby transaction-and-enqueue/reproduction.rb same
 
 require "bundler/inline"
 

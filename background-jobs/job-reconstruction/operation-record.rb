@@ -5,7 +5,7 @@
 # no queue backend, worker processes, or real storage. Interleavings are forced
 # deterministically, not raced.
 #
-#   ruby planning/article-29-operation-record.rb
+# From background-jobs: bundle exec ruby job-reconstruction/operation-record.rb
 
 gem "activerecord", "8.1.3"
 gem "activejob", "8.1.3"

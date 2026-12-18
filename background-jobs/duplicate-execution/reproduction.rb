@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Article: https://railsrevelry.substack.com/p/why-a-background-job-can-run-more-than-once
-# Run: ruby chapter-04/article-27/reproduction.rb
+# From background-jobs: bundle exec ruby duplicate-execution/reproduction.rb
 # Uses real Solid Queue claims and process death; invokes pruning explicitly.
 gem "rails", "8.1.3"
 gem "solid_queue", "1.4.0"

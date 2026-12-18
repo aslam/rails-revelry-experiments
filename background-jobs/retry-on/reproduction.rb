@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Run: ruby chapter-04/article-26/reproduction.rb
+# From background-jobs: bundle exec ruby retry-on/reproduction.rb
 # Test adapter only: no network, database, worker, or real scheduling delay.
 gem "activejob", "8.1.3"
 require "active_job"

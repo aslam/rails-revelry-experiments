@@ -2,7 +2,7 @@
 
 # Reproduces the job compatibility checks described in https://railsrevelry.substack.com/p/job-enqueued-by-older-code
 #
-#   ruby chapter-04/article-25/reproduction.rb
+# From background-jobs: bundle exec ruby job-class-renaming/reproduction.rb
 #
 # Each producer and consumer boots in a separate Ruby process.
 require "json"

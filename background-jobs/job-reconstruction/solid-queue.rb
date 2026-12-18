@@ -5,7 +5,7 @@
 # paths, no supervisor, polling, or recurring scheduler. Time is moved with
 # TimeHelpers instead of waiting.
 #
-#   ruby planning/article-29-solid-queue-reproduction.rb
+# From background-jobs: bundle exec ruby job-reconstruction/solid-queue.rb
 
 require "bundler/inline"
 

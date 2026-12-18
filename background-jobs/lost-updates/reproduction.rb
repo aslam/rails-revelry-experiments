@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Article: https://railsrevelry.substack.com/p/when-two-background-jobs-target-the-same-record
-# Run: ruby chapter-04/article-28/reproduction.rb
+# From background-jobs: bundle exec ruby lost-updates/reproduction.rb
 # Deterministic database interleaving; no queue or worker scheduler is exercised.
 gem "activerecord", "8.1.3"
 gem "digest", "3.1.0"
